@@ -6,7 +6,7 @@
 
 Like Isaac Newton, all other scientists rely on other research to create new research. They acknowledge that debt by citing the research. But sometimes scientists summarize what they cite incorrectly. Building on other work on this topic, we study the frequency and character of such errors in one consequential piece of research---review articles in top health related journals. We assemble a dataset of YY review articles over the last X years from three top health journals: New England Journal of Medicine (NEJM), Lancet, and Journal of the American Medical Association (JAMA). Coding a XXX random sample of citations, we find that Y% of the citations tend to be inflationary, exaggerating the generalizability or consistency of effects and Z% of the citations misstate observational studies as causal.
 
-There have been studies in specific fields that show that the error rate is anywhere between 12 and 20%. Most of this work has focused in specific disciplines and samples of citations that are broad. One type of citation that has yet to be examined are those that are contained in health science review articles. These are important because of the role they play in shaping broad understanding on important topics.
+There have been studies in specific fields that show that the error rate is anywhere between 12 and 20%. Most of this work has focused in specific disciplines and samples of citations that are broad. [An earlier study](https://pubmed.ncbi.nlm.nih.gov/2763582/) examined quotation accuracy in reviews of drug therapy. We focus on review articles in three general medical journals because of their role in shaping broad understanding of important topics.
 
 ## Bad Citations
 
