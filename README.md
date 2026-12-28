@@ -2,7 +2,9 @@
 
 ``If I have seen further, it is by standing on the shoulders of giants.'' --- Isaac Newton. 
 
-Like Isaac Newton, all other scientists rely on other research to create new research. They acknowledge that debt by citing the research. But sometimes scientists summarize what they cite incorrectly. Building on other work on this topic, we study the frequency and character of such errors in one consequential piece of research---review articles in top health related journals. We assemble a dataset of YY review articles over the last X years from three top health journals: New Englance Journal of Medicine (NEJM), Lancet, and Journal of the American Medical Association (JAMA). Coding a XXX random sample of citations, we find that Y% of the citations tend to be inflationary, exaggerating the generalizability or consistency of effects and Z% of the citations misstate observational studies as causal.
+*Draft. The sample sizes and rates below are placeholders pending the final coding records.*
+
+Like Isaac Newton, all other scientists rely on other research to create new research. They acknowledge that debt by citing the research. But sometimes scientists summarize what they cite incorrectly. Building on other work on this topic, we study the frequency and character of such errors in one consequential piece of research---review articles in top health related journals. We assemble a dataset of YY review articles over the last X years from three top health journals: New England Journal of Medicine (NEJM), Lancet, and Journal of the American Medical Association (JAMA). Coding a XXX random sample of citations, we find that Y% of the citations tend to be inflationary, exaggerating the generalizability or consistency of effects and Z% of the citations misstate observational studies as causal.
 
 There have been studies in specific fields that show that the error rate is anywhere between 12 and 20%. Most of this work has focused in specific disciplines and samples of citations that are broad. One type of citation that has yet to be examined are those that are contained in health science review articles. These are important because of the role they play in shaping broad understanding on important topics.
 
@@ -16,7 +18,22 @@ There is a pattern to how scientists miscite research. One of the patterns is in
 
 ### Data and Methods
 
-To estimate the frequency of miscitations in empirical claims in review papers published in JAMA, NEJM, and Lancet in the last 5 years, we created a novel database. We started by randomly selected XX review articles from each of the three journals. We randomly selected 10 citations from each article. We then downloaded each of the cited paper. (Of XX citations, YY were citations to research published in books.) We coded if the citation was to a mechanistic scientific fact, e.g., mitochondria are in XX of the cell, or to probabilistic inference from data, e.g., of our sample, XX of the mice fed with rice for 30 days died. We then code the citation as correct or incorrect based on the reasons described above. 
+To estimate the frequency of miscitations in empirical claims in review papers published in JAMA, NEJM, and Lancet in 2018–2022, we created a novel database. The design calls for ten random citations per selected review. The coding protocol calls for retrieving each cited paper and recording whether the citation was to a mechanistic scientific fact, e.g., mitochondria are in XX of the cell, or to probabilistic inference from data, e.g., of our sample, XX of the mice fed with rice for 30 days died. It then calls for coding the citation as correct or incorrect based on the reasons described above.
+
+### Reproducing the draw file
+
+Run `Rscript --vanilla check_draws.R` from the repository root to compare the
+recorded CSV with a fresh export in a temporary directory. To regenerate
+`data/review_sample.csv` in place, run `Rscript --vanilla miscitation_script.R`.
+Both commands use only base R and its standard packages.
+
+The export stacks all 15 slots for all 779 reviews (11,685 rows). Within a
+review (`randid`), `time` is the slot and `ref_1` is the reference number.
+The 300 reviews marked `keep = 1` span 2018–2022, with 100 per journal.
+Their first ten slots contain 3,000 draws and 2,785 distinct review–reference
+pairs. The files do not establish which slots were coded, how repeats or
+ineligible references were handled, or whether the extra slots were reserves.
+The export alone cannot establish a miscitation rate.
 
 ### Coding
 
